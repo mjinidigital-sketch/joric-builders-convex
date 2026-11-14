@@ -1,26 +1,678 @@
 @import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@custom-variant dark (&:is(.dark *));
+
+/* =========================================================
+   THEME CONFIGURATION
+========================================================= */
 
 @theme inline {
+  /* Typography - Using Inter throughout */
+  --font-sans: var(--font-inter);
+  --font-heading: var(--font-inter);
+  --font-mono: var(--font-inter);
+
+  /* Base colors */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+
+  /* Components */
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+
+  /* States */
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-destructive: var(--destructive);
+
+  /* Borders */
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+
+  /* Charts */
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+
+  /* Sidebar */
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  /* Consistent rounded-sm */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.125rem;
+  --radius-lg: 0.125rem;
+  --radius-xl: 0.125rem;
+  --radius-2xl: 0.125rem;
+  --radius-3xl: 0.125rem;
+  --radius-4xl: 0.125rem;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+/* =========================================================
+   BRAND VARIABLES
+========================================================= */
+
+:root {
+  color-scheme: light;
+
+  /* Brand colors */
+  --brand-primary: #004469;
+  --brand-primary-dark: #00334F;
+  --brand-primary-light: #EAF2F6;
+
+  --brand-accent: #F88711;
+  --brand-accent-dark: #DC7000;
+  --brand-accent-light: #FFF3E5;
+
+  /* Background */
+  --background: #FFFFFF;
+  --foreground: #172B38;
+
+  /* Cards */
+  --card: #FFFFFF;
+  --card-foreground: #172B38;
+
+  /* Popovers */
+  --popover: #FFFFFF;
+  --popover-foreground: #172B38;
+
+  /* Primary */
+  --primary: #004469;
+  --primary-foreground: #FFFFFF;
+
+  /* Secondary */
+  --secondary: #EEF3F6;
+  --secondary-foreground: #004469;
+
+  /* Accent */
+  --accent: #FFF3E5;
+  --accent: #DC7000;
+
+  /* Muted */
+  --muted: #F4F6F8;
+  --muted-foreground: #687985;
+
+  /* States */
+  --destructive: #DC2626;
+
+  /* Borders */
+  --border: #E2E8ED;
+  --input: #D7E0E6;
+  --ring: #F88711;
+
+  /* Charts */
+  --chart-1: #004469;
+  --chart-2: #F88711;
+  --chart-3: #3984A8;
+  --chart-4: #6C9A83;
+  --chart-5: #D5A04D;
+
+  /* Radius */
+  --radius: 0.125rem;
+
+  /* Sidebar */
+  --sidebar: #F8FAFB;
+  --sidebar-foreground: #172B38;
+  --sidebar-primary: #004469;
+  --sidebar-primary-foreground: #FFFFFF;
+  --sidebar-accent: #EAF2F6;
+  --sidebar-accent-foreground: #004469;
+  --sidebar-border: #E2E8ED;
+  --sidebar-ring: #F88711;
+}
+
+/* =========================================================
+   DARK THEME
+========================================================= */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #101C25;
+  --foreground: #F1F5F8;
+
+  --card: #172833;
+  --card-foreground: #F1F5F8;
+
+  --popover: #172833;
+  --popover-foreground: #F1F5F8;
+
+  --primary: #3984A8;
+  --primary-foreground: #FFFFFF;
+
+  --secondary: #223744;
+  --secondary-foreground: #F1F5F8;
+
+  --accent-foreground: #e4d1be;
+  --accent: #b06106;
+
+  --muted: #22313C;
+  --muted-foreground: #A3B2BC;
+
+  --destructive: #F87171;
+
+  --border: #2C414F;
+  --input: #354B59;
+  --ring: #F88711;
+
+  --chart-1: #3984A8;
+  --chart-2: #F88711;
+  --chart-3: #6C9A83;
+  --chart-4: #D5A04D;
+  --chart-5: #A78BFA;
+
+  --sidebar: #14232D;
+  --sidebar-foreground: #F1F5F8;
+  --sidebar-primary: #F88711;
+  --sidebar-primary-foreground: #172B38;
+  --sidebar-accent: #223744;
+  --sidebar-accent-foreground: #FFFFFF;
+  --sidebar-border: #2C414F;
+  --sidebar-ring: #F88711;
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+    scrollbar-width: thin;
+    scrollbar-color: #AAB8C2 transparent;
+  }
+
+  html {
+    @apply scroll-smooth antialiased font-sans;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    @apply min-h-screen bg-background text-foreground;
+    font-size: 0.9375rem;
+    line-height: 1.65;
+  }
+
+  /* Headings */
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+    color: var(--foreground);
+  }
+
+  h1 {
+    font-size: clamp(2.75rem, 6vw, 5rem);
+    font-weight: 800;
+  }
+
+  h2 {
+    font-size: clamp(2.125rem, 4vw, 3.5rem);
+    font-weight: 700;
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 2.5vw, 2.25rem);
+  }
+
+  h4 {
+    font-size: 1.5rem;
+  }
+
+  /* Form elements */
+
+  button,
+  input,
+  textarea,
+  select {
+    font: inherit;
+  }
+
+  input,
+  textarea,
+  select {
+    border-radius: var(--radius);
+  }
+
+  /* Links */
+
+  a {
+    transition: color 150ms ease;
+  }
+
+  /* Images */
+
+  img {
+    display: block;
+    max-width: 100%;
+  }
+
+  /* Selection */
+
+  ::selection {
+    color: #FFFFFF;
+    background: var(--brand-primary);
+  }
+
+  /* Focus */
+
+  :focus-visible {
+    outline: 2px solid var(--brand-accent);
+    outline-offset: 2px;
   }
 }
 
-body {
-  background: var(--background);
+/* =========================================================
+   REUSABLE UTILITIES
+========================================================= */
+
+@layer utilities {
+  /* Typography */
+
+  .font-heading {
+    font-family: var(--font-heading);
+  }
+
+  .text-brand {
+    color: var(--brand-primary);
+  }
+
+  .text-brand-accent {
+    color: var(--brand-accent);
+  }
+
+  /* Backgrounds */
+
+  .bg-brand {
+    background-color: var(--brand-primary);
+  }
+
+  .bg-brand-dark {
+    background-color: var(--brand-primary-dark);
+  }
+
+  .bg-brand-light {
+    background-color: var(--brand-primary-light);
+  }
+
+  .bg-brand-accent {
+    background-color: var(--brand-accent);
+  }
+
+  .bg-brand-accent-light {
+    background-color: var(--brand-accent-light);
+  }
+
+  /* Borders */
+
+  .border-brand {
+    border-color: var(--brand-primary);
+  }
+
+  .border-brand-accent {
+    border-color: var(--brand-accent);
+  }
+
+  /* Layout */
+
+  .container {
+    @apply px-6 md:px-8 lg:px-12 xl:px-16 2xl:px-20;
+  }
+
+  .section-padding {
+    @apply py-14 md:py-20 lg:py-24;
+  }
+
+  /* Components */
+
+  .card {
+    @apply border border-border bg-card;
+    border-radius: var(--radius);
+  }
+
+  .button {
+    @apply inline-flex items-center justify-center gap-2 font-semibold transition-all duration-200;
+    border-radius: var(--radius);
+  }
+
+  .section {
+    @apply w-full py-14 md:py-20 lg:py-24;
+  }
+}
+
+/* =========================================================
+   SCROLLBAR
+========================================================= */
+
+@layer base {
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: #AAB8C2;
+    border-radius: 0.125rem;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: var(--brand-primary);
+  }
+}
+
+/* =========================================================
+   RICH TEXT & PROSE TYPOGRAPHY (CMS / HTML CONTENT)
+   Overrides global heading clamp() sizes so titles inside
+   descriptions and rich text render perfectly and proportionally.
+========================================================= */
+
+.rich-text,
+.prose {
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.96875rem;
+  line-height: 1.75;
+}
+
+.rich-text > *:first-child,
+.prose > *:first-child {
+  margin-top: 0 !important;
+}
+
+.rich-text > *:last-child,
+.prose > *:last-child {
+  margin-bottom: 0 !important;
+}
+
+/* Headings inside Rich Text */
+
+.rich-text h1,
+.prose h1 {
+  font-family: var(--font-heading) !important;
+  font-size: 1.5rem !important; /* 24px */
+  font-weight: 800 !important;
+  line-height: 1.3 !important;
+  letter-spacing: -0.02em !important;
+  color: var(--foreground) !important;
+  margin-top: 2rem !important;
+  margin-bottom: 0.875rem !important;
+  padding-bottom: 0.5rem !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.rich-text h2,
+.prose h2 {
+  font-family: var(--font-heading) !important;
+  font-size: 1.25rem !important; /* 20px */
+  font-weight: 700 !important;
+  line-height: 1.35 !important;
+  letter-spacing: -0.015em !important;
+  color: var(--foreground) !important;
+  margin-top: 1.75rem !important;
+  margin-bottom: 0.75rem !important;
+  display: flex !important;
+  align-items: center !important;
+  gap: 0.5rem !important;
+}
+
+.rich-text h2::before,
+.prose h2::before {
+  content: "" !important;
+  display: inline-block !important;
+  width: 0.25rem !important;
+  height: 1rem !important;
+  background-color: var(--primary) !important;
+  border-radius: 9999px !important;
+  flex-shrink: 0 !important;
+}
+
+.rich-text h3,
+.prose h3 {
+  font-family: var(--font-heading) !important;
+  font-size: 1.1rem !important; /* 17.6px */
+  font-weight: 600 !important;
+  line-height: 1.4 !important;
+  letter-spacing: -0.01em !important;
+  color: var(--foreground) !important;
+  margin-top: 1.375rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+.rich-text h4,
+.prose h4 {
+  font-family: var(--font-heading) !important;
+  font-size: 0.96875rem !important;
+  font-weight: 600 !important;
+  line-height: 1.45 !important;
+  color: var(--foreground) !important;
+  margin-top: 1.125rem !important;
+  margin-bottom: 0.5rem !important;
+}
+
+/* Paragraphs */
+
+.rich-text p,
+.prose p {
+  color: var(--muted-foreground) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.72 !important;
+  margin-top: 0.75rem !important;
+  margin-bottom: 0.75rem !important;
+}
+
+/* Lists */
+
+.rich-text ul,
+.prose ul {
+  list-style-type: disc !important;
+  padding-left: 1.25rem !important;
+  margin-top: 0.625rem !important;
+  margin-bottom: 0.875rem !important;
+}
+
+.rich-text ol,
+.prose ol {
+  list-style-type: decimal !important;
+  padding-left: 1.25rem !important;
+  margin-top: 0.625rem !important;
+  margin-bottom: 0.875rem !important;
+}
+
+.rich-text li,
+.prose li {
+  color: var(--muted-foreground) !important;
+  font-size: 0.9375rem !important;
+  line-height: 1.65 !important;
+  margin-top: 0.35rem !important;
+  margin-bottom: 0.35rem !important;
+  padding-left: 0.25rem !important;
+}
+
+.rich-text li::marker,
+.prose li::marker {
+  color: var(--primary) !important;
+  font-weight: 600 !important;
+}
+
+/* Emphasized text & Links */
+
+.rich-text strong,
+.prose strong,
+.rich-text b,
+.prose b {
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+}
+
+.rich-text a,
+.prose a {
+  color: var(--primary) !important;
+  font-weight: 500 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 3px !important;
+  text-decoration-color: rgba(0, 68, 105, 0.4) !important;
+  transition: all 150ms ease !important;
+}
+
+.rich-text a:hover,
+.prose a:hover {
+  text-decoration-color: var(--primary) !important;
+  color: var(--primary) !important;
+  opacity: 0.85 !important;
+}
+
+/* Blockquotes */
+
+.rich-text blockquote,
+.prose blockquote {
+  border-left: 3px solid var(--primary) !important;
+  background-color: var(--muted) !important;
+  border-radius: 0 0.375rem 0.375rem 0 !important;
+  padding: 0.75rem 1rem !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.25rem !important;
+  font-style: italic !important;
+  color: var(--foreground) !important;
+}
+
+.rich-text blockquote p,
+.prose blockquote p {
+  color: var(--foreground) !important;
+  margin: 0 !important;
+}
+
+/* Tables */
+
+.rich-text table,
+.prose table {
+  width: 100% !important;
+  border-collapse: collapse !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.25rem !important;
+  font-size: 0.875rem !important;
+  border: 1px solid var(--border) !important;
+  border-radius: 0.25rem !important;
+  overflow: hidden !important;
+}
+
+.rich-text th,
+.prose th {
+  background-color: var(--muted) !important;
+  color: var(--foreground) !important;
+  font-weight: 600 !important;
+  text-align: left !important;
+  padding: 0.625rem 0.75rem !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.rich-text td,
+.prose td {
+  padding: 0.625rem 0.75rem !important;
+  border-bottom: 1px solid var(--border) !important;
+  color: var(--muted-foreground) !important;
+}
+
+/* Code & Pre */
+
+.rich-text code,
+.prose code {
+  background-color: var(--muted) !important;
+  color: var(--primary) !important;
+  font-family: var(--font-mono) !important;
+  font-size: 0.8125rem !important;
+  padding: 0.15rem 0.35rem !important;
+  border-radius: 0.2rem !important;
+}
+
+.rich-text pre,
+.prose pre {
+  background-color: var(--muted) !important;
+  padding: 0.875rem 1rem !important;
+  border-radius: 0.375rem !important;
+  overflow-x: auto !important;
+  margin-top: 1rem !important;
+  margin-bottom: 1rem !important;
+}
+
+/* Horizontal Rule & Images */
+
+.rich-text hr,
+.prose hr {
+  margin-top: 1.75rem !important;
+  margin-bottom: 1.75rem !important;
+  border: 0 !important;
+  border-top: 1px solid var(--border) !important;
+}
+
+.rich-text img,
+.prose img {
+  border-radius: 0.5rem !important;
+  margin-top: 1.25rem !important;
+  margin-bottom: 1.25rem !important;
+  border: 1px solid var(--border) !important;
+}
+/* Read-only admin forms: keep disabled controls fully legible */
+.service-form-readonly input:disabled,
+.service-form-readonly textarea:disabled,
+.service-form-readonly [data-slot="select-trigger"]:disabled,
+.service-form-readonly [data-slot="checkbox"]:disabled {
+  opacity: 1;
+}
+
+/* Print: only render the element marked with data-print-area */
+@media print {
+  @page {
+    margin: 12mm;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  [data-print-area],
+  [data-print-area] * {
+    visibility: visible !important;
+  }
+  [data-print-area] {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    background: #ffffff !important;
+  }
 }
