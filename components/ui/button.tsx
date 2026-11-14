@@ -11,8 +11,7 @@ import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
   [
-    "group/button inline-flex shrink-0 items-center justify-center",
-    "cursor-pointer",
+    "group/button inline-flex shrink-0 items-center justify-center cursor-pointer",
     "rounded-sm border border-transparent bg-clip-padding",
     "text-sm font-semibold whitespace-nowrap",
     "transition-all duration-200 ease-in-out",

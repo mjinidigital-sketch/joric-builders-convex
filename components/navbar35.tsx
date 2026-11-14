@@ -427,14 +427,14 @@ const Navbar35 = ({ className, ...props }: Partial<Navbar35Props>) => {
                 <div className="mt-auto space-y-4 border-t pt-6">
 
                   {isSignedIn ? (
-                    <div className="space-y-3">
+                    <div className="space-y-3 cursor-pointer">
                       <UserMenu mobile />
                     </div>
                   ) : (
                     <SignInButton mode="modal">
                       <Button
                         variant="outline"
-                        className="h-11 w-full"
+                        className="h-11 w-full cursor-pointer"
                       >
                         Sign in
                       </Button>
