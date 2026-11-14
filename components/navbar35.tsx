@@ -27,7 +27,6 @@ import {
   Sparkles,
   PanelsTopLeft,
   Search,
-  Phone,
   type LucideIcon,
 } from "lucide-react";
 
@@ -128,29 +127,6 @@ const SERVICE_ICONS: Record<string, LucideIcon> = {
   "wall-panels": PanelsTopLeft,
 };
 
-// ============================================================
-// DEFAULT PROPERTIES
-// ============================================================
-
-const defaultProps: Navbar35Props = {
-  logo: {
-    url: "https://joricbuilders.co.ke",
-    src: "/logo.png",
-    alt: "Joric Builders logo",
-    title: "Joric Builders",
-  },
-
-  auth: {
-    login: {
-      title: "Login",
-      url: "#",
-    },
-    signup: {
-      title: "Sign up",
-      url: "#",
-    },
-  },
-};
 
 // ============================================================
 // NAVBAR
@@ -165,10 +141,12 @@ const Navbar35 = ({ className, ...props }: Partial<Navbar35Props>) => {
     limit: 100,
   });
 
-  const { logo, auth } = {
-    ...defaultProps,
-    ...props,
-  };
+  const { logo = {
+    url: "/",
+    src: "/logo.png",
+    alt: "Joric Builders logo",
+    title: "Joric Builders",
+  } } = props;
 
   // ==========================================================
   // ACTIVE ROUTE DETECTION
@@ -323,17 +301,16 @@ const Navbar35 = ({ className, ...props }: Partial<Navbar35Props>) => {
             {isSignedIn ? (
               <UserMenu />
             ) : (
-              <Link
-                href={auth.signup.url}
-                className="inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:border-brand-accent hover:bg-brand-accent/5 hover:text-brand-accent"
-              >
-                Sign in
-              </Link>
+              <SignInButton mode="modal">
+                <button className="inline-flex items-center justify-center rounded-md border border-border bg-background px-4 py-2 text-sm font-medium transition-colors hover:border-brand-accent hover:bg-brand-accent/5 hover:text-brand-accent">
+                  Sign in
+                </button>
+              </SignInButton>
             )}
 
             {/* CONTACT US */}
             <Link
-              href={auth.signup.url}
+              href="/contact"
               className="inline-flex items-center justify-center rounded-md bg-primary px-4 py-2 text-sm font-medium text-primary-foreground transition-colors hover:bg-primary/90"
             >
               Contact Us
@@ -465,7 +442,7 @@ const Navbar35 = ({ className, ...props }: Partial<Navbar35Props>) => {
                   )}
 
                   <Button
-                    render={<Link href={auth.signup.url} />}
+                    render={<Link href="/contact" />}
                     className="h-11 w-full"
                   >
                     Contact Us
