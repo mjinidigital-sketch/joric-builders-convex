@@ -9,25 +9,25 @@ async function getAllContentSlugs() {
   try {
     await connection();
 
-    const [services, projects, articles, keywords] = await Promise.all([
+    const [services, projects, articles, findSlugs] = await Promise.all([
       fetchQuery(api.services.listPublished, { limit: 1000 }),
       fetchQuery(api.projects.listPublished, { limit: 1000 }),
       fetchQuery(api.articles.listPublished, { limit: 1000 }),
-      fetchQuery(api.search.getAllKeywords),
+      fetchQuery(api.search.sitemapFindUrls),
     ]);
 
     return {
-      services: (services as any[]).map((s) => s.slug),
-      projects: (projects as any[]).map((p) => p.slug),
-      articles: (articles as any[]).map((a) => a.slug),
-      keywords: keywords as string[],
+      services: (services as { slug: string }[]).map((s) => s.slug),
+      projects: (projects as { slug: string }[]).map((p) => p.slug),
+      articles: (articles as { slug: string }[]).map((a) => a.slug),
+      findSlugs: findSlugs as string[],
     };
   } catch {
     return {
       services: [],
       projects: [],
       articles: [],
-      keywords: [],
+      findSlugs: [],
     };
   }
 }
@@ -45,10 +45,8 @@ export async function GET() {
     ...slugs.services.map((s) => `${SITE_URL}/services/${s}`),
     ...slugs.projects.map((p) => `${SITE_URL}/projects/${p}`),
     ...slugs.articles.map((a) => `${SITE_URL}/articles/${a}`),
-    ...slugs.keywords
-      .filter((kw) => kw.length > 2 && kw.length < 50)
-      .map((kw) => `${SITE_URL}/search/${encodeURIComponent(kw)}`),
-    ...slugs.services.map((s) => `${SITE_URL}/search/${encodeURIComponent(s)}`),
+    // Programmatic SEO pages — only slugs with >= 2 DB matches (pre-filtered)
+    ...slugs.findSlugs.map((slug) => `${SITE_URL}/find/${slug}`),
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
