@@ -43,6 +43,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RichTextEditor } from "@/components/ui/rich-text-editor"
+import { MediaUploadField } from "@/components/admin/media-upload-field"
 
 type AppArticle = Doc<"articles">
 
@@ -938,22 +939,21 @@ export function PostFormSheet({
                       </Select>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <Label htmlFor="postHeroMediaUrl" className="text-xs font-semibold">
-                        Hero Media URL
-                      </Label>
-                      <Input
-                        id="postHeroMediaUrl"
-                        placeholder="https://..."
-                        value={form.heroMediaUrl}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            heroMediaUrl: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="postHeroMediaUrl"
+                      label="Hero Media"
+                      value={form.heroMediaUrl}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, heroMediaUrl: url }))
+                      }
+                      accept={
+                        form.heroMediaType === "video"
+                          ? "video/*"
+                          : "image/*"
+                      }
+                      kind={form.heroMediaType === "video" ? "video" : "image"}
+                      hint="Upload an image or video for the article hero section."
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -994,22 +994,17 @@ export function PostFormSheet({
               <TabsContent value="gallery" className="space-y-4 pt-3">
                 <div className="grid gap-3">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="postCover" className="text-xs font-semibold">
-                        Featured Cover Image URL
-                      </Label>
-                      <Input
-                        id="postCover"
-                        placeholder="https://..."
-                        value={form.coverImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            coverImage: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="postCover"
+                      label="Featured Cover Image"
+                      value={form.coverImage}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, coverImage: url }))
+                      }
+                      accept="image/*"
+                      kind="image"
+                      hint="Main image shown on article cards and listings."
+                    />
                     <div className="space-y-1.5">
                       <Label htmlFor="postCoverAlt" className="text-xs font-semibold">
                         Cover Image Alt Text
@@ -1074,13 +1069,14 @@ export function PostFormSheet({
                                 <Trash2 className="size-4" />
                               </Button>
                             </div>
-                            <Input
-                              placeholder="Image URL (https://...)"
+                            <MediaUploadField
                               value={item.mediaUrl}
-                              onChange={(e) =>
-                                updateGalleryItem(idx, "mediaUrl", e.target.value)
+                              onChange={(url) =>
+                                updateGalleryItem(idx, "mediaUrl", url)
                               }
-                              className="text-xs"
+                              accept="image/*,video/*"
+                              kind="auto"
+                              compact
                             />
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
                               <Input
@@ -1262,17 +1258,15 @@ export function PostFormSheet({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="postMetaImg" className="text-xs font-semibold text-muted-foreground">
-                        Social Share / Meta Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="postMetaImg"
-                        placeholder="https://..."
+                        label="Social Share / Meta Image"
                         value={form.metaImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, metaImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, metaImage: url }))
                         }
-                        className="text-sm"
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1329,17 +1323,15 @@ export function PostFormSheet({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="postOgImg" className="text-xs font-semibold text-muted-foreground">
-                        OpenGraph Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="postOgImg"
-                        placeholder="https://..."
+                        label="OpenGraph Image"
                         value={form.ogImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, ogImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, ogImage: url }))
                         }
-                        className="text-sm"
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1405,17 +1397,15 @@ export function PostFormSheet({
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="postTwImg" className="text-xs font-semibold text-muted-foreground">
-                        Twitter Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="postTwImg"
-                        placeholder="https://..."
+                        label="Twitter Image"
                         value={form.twitterImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, twitterImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, twitterImage: url }))
                         }
-                        className="text-sm"
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                   </div>

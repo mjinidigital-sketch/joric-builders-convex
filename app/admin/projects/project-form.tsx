@@ -44,6 +44,7 @@ import { Checkbox } from "@/components/ui/checkbox"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RichTextEditor } from "@/components/ui/rich-text-editor"
 import { RichText } from "@/components/ui/rich-text"
+import { MediaUploadField } from "@/components/admin/media-upload-field"
 import { cn } from "@/lib/utils"
 
 type AppProject = Doc<"projects">
@@ -1310,22 +1311,19 @@ export function ProjectFormSheet({
                       </Select>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <Label htmlFor="projHeroMediaUrl" className="text-muted-foreground text-xs font-semibold">
-                        Hero Media URL
-                      </Label>
-                      <Input
-                        id="projHeroMediaUrl"
-                        placeholder="https://..."
-                        value={form.heroMediaUrl}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            heroMediaUrl: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="projHeroMediaUrl"
+                      label="Hero Media"
+                      value={form.heroMediaUrl}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, heroMediaUrl: url }))
+                      }
+                      accept={
+                        form.heroMediaType === "video" ? "video/*" : "image/*"
+                      }
+                      kind={form.heroMediaType === "video" ? "video" : "image"}
+                      hint="Upload an image or video for the project hero section."
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1366,22 +1364,17 @@ export function ProjectFormSheet({
               <TabsContent value="gallery" className="space-y-4 pt-3">
                 <div className="grid gap-3">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="projCover" className="text-muted-foreground text-xs font-semibold">
-                        Cover Image URL
-                      </Label>
-                      <Input
-                        id="projCover"
-                        placeholder="https://..."
-                        value={form.coverImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            coverImage: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="projCover"
+                      label="Cover Image"
+                      value={form.coverImage}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, coverImage: url }))
+                      }
+                      accept="image/*"
+                      kind="image"
+                      hint="Main image shown on project cards and listings."
+                    />
                     <div className="space-y-1.5">
                       <Label htmlFor="projCoverAlt" className="text-muted-foreground text-xs font-semibold">
                         Cover Image Alt Text
@@ -1447,14 +1440,21 @@ export function ProjectFormSheet({
                               </Button>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                              <Input
-                                placeholder="Media URL (Image or Drone Video)"
-                                value={item.mediaUrl}
-                                onChange={(e) =>
-                                  updateGalleryItem(idx, "mediaUrl", e.target.value)
-                                }
-                                className="text-sm col-span-2"
-                              />
+                              <div className="md:col-span-2">
+                                <MediaUploadField
+                                  value={item.mediaUrl}
+                                  onChange={(url) =>
+                                    updateGalleryItem(idx, "mediaUrl", url)
+                                  }
+                                  accept="image/*,video/*"
+                                  kind={
+                                    item.mediaType === "video"
+                                      ? "video"
+                                      : "image"
+                                  }
+                                  compact
+                                />
+                              </div>
                               <Select
                                 value={item.mediaType}
                                 onValueChange={(val) => {
@@ -1741,16 +1741,15 @@ export function ProjectFormSheet({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="projMetaImg" className="text-muted-foreground text-xs font-semibold">
-                        Social Share / Meta Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="projMetaImg"
-                        placeholder="https://..."
+                        label="Social Share / Meta Image"
                         value={form.metaImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, metaImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, metaImage: url }))
                         }
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1859,18 +1858,16 @@ export function ProjectFormSheet({
                         className="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-xs focus:outline-hidden focus:ring-1 focus:ring-ring"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="projOgImg" className="text-muted-foreground text-xs font-semibold">
-                        OG Image URL
-                      </Label>
-                      <Input
-                        id="projOgImg"
-                        value={form.ogImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, ogImage: e.target.value }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="projOgImg"
+                      label="OG Image"
+                      value={form.ogImage}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, ogImage: url }))
+                      }
+                      accept="image/*"
+                      kind="image"
+                    />
                   </div>
 
                   {/* Twitter */}
@@ -1927,21 +1924,16 @@ export function ProjectFormSheet({
                         className="w-full rounded-md border border-input bg-transparent px-3 py-1.5 text-sm shadow-xs focus:outline-hidden focus:ring-1 focus:ring-ring"
                       />
                     </div>
-                    <div className="space-y-1.5">
-                      <Label htmlFor="projTwImg" className="text-muted-foreground text-xs font-semibold">
-                        Twitter Image URL
-                      </Label>
-                      <Input
-                        id="projTwImg"
-                        value={form.twitterImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            twitterImage: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="projTwImg"
+                      label="Twitter Image"
+                      value={form.twitterImage}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, twitterImage: url }))
+                      }
+                      accept="image/*"
+                      kind="image"
+                    />
                   </div>
 
                   <div className="flex flex-wrap items-center gap-6 pt-2">

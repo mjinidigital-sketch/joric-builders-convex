@@ -44,6 +44,7 @@ import {
 import { Checkbox } from "@/components/ui/checkbox"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { RichTextEditor } from "@/components/ui/rich-text-editor"
+import { MediaUploadField } from "@/components/admin/media-upload-field"
 
 type AppService = Doc<"services">
 
@@ -1272,22 +1273,19 @@ export function ServiceFormSheet({
                       </Select>
                     </div>
 
-                    <div className="space-y-1.5">
-                      <Label htmlFor="heroMediaUrl" className="text-xs font-semibold text-muted-foreground">
-                        Hero Media URL
-                      </Label>
-                      <Input
-                        id="heroMediaUrl"
-                        placeholder="https://images.unsplash.com/... or storage URL"
-                        value={form.heroMediaUrl}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            heroMediaUrl: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="heroMediaUrl"
+                      label="Hero Media"
+                      value={form.heroMediaUrl}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, heroMediaUrl: url }))
+                      }
+                      accept={
+                        form.heroMediaType === "video" ? "video/*" : "image/*"
+                      }
+                      kind={form.heroMediaType === "video" ? "video" : "image"}
+                      hint="Upload an image or video for the service hero section."
+                    />
                   </div>
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
@@ -1363,22 +1361,17 @@ export function ServiceFormSheet({
               <TabsContent value="gallery" className="space-y-4 pt-3">
                 <div className="grid gap-3">
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div className="space-y-1.5">
-                      <Label htmlFor="coverImage" className="text-xs font-semibold text-muted-foreground">
-                        Cover Image URL
-                      </Label>
-                      <Input
-                        id="coverImage"
-                        placeholder="https://..."
-                        value={form.coverImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            coverImage: e.target.value,
-                          }))
-                        }
-                      />
-                    </div>
+                    <MediaUploadField
+                      id="coverImage"
+                      label="Cover Image"
+                      value={form.coverImage}
+                      onChange={(url) =>
+                        setForm((prev) => ({ ...prev, coverImage: url }))
+                      }
+                      accept="image/*"
+                      kind="image"
+                      hint="Main image shown on service cards and listings."
+                    />
                     <div className="space-y-1.5">
                       <Label htmlFor="coverImageAlt" className="text-xs font-semibold text-muted-foreground">
                         Cover Image Alt Text
@@ -1397,19 +1390,15 @@ export function ServiceFormSheet({
                     </div>
                   </div>
 
-                  <div className="space-y-1.5">
-                    <Label htmlFor="iconUrl" className="text-xs font-semibold text-muted-foreground">
-                      Service Icon URL or SVG link
-                    </Label>
-                    <Input
-                      id="iconUrl"
-                      placeholder="Icon URL for grid listing"
-                      value={form.iconUrl}
-                      onChange={(e) =>
-                        setForm((prev) => ({ ...prev, iconUrl: e.target.value }))
-                      }
-                    />
-                  </div>
+                  <MediaUploadField
+                    id="iconUrl"
+                    label="Service Icon"
+                    value={form.iconUrl}
+                    onChange={(url) => setForm((prev) => ({ ...prev, iconUrl: url }))}
+                    accept="image/*"
+                    kind="image"
+                    hint="Icon image shown in the services grid (SVG or PNG with transparent background recommended)."
+                  />
 
                   <div className="space-y-3 pt-3 border-t">
                     <div className="flex items-center justify-between">
@@ -1458,14 +1447,21 @@ export function ServiceFormSheet({
                               </Button>
                             </div>
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                              <Input
-                                placeholder="Media URL (Image or Video)"
-                                value={item.mediaUrl}
-                                onChange={(e) =>
-                                  updateGalleryItem(idx, "mediaUrl", e.target.value)
-                                }
-                                className="text-sm col-span-2"
-                              />
+                              <div className="md:col-span-2">
+                                <MediaUploadField
+                                  value={item.mediaUrl}
+                                  onChange={(url) =>
+                                    updateGalleryItem(idx, "mediaUrl", url)
+                                  }
+                                  accept="image/*,video/*"
+                                  kind={
+                                    item.mediaType === "video"
+                                      ? "video"
+                                      : "image"
+                                  }
+                                  compact
+                                />
+                              </div>
                               <Select
                                 value={item.mediaType}
                                 onValueChange={(val) => {
@@ -1763,16 +1759,15 @@ export function ServiceFormSheet({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="metaImage" className="text-xs font-semibold text-muted-foreground">
-                        Social Share / Meta Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="metaImage"
-                        placeholder="https://..."
+                        label="Social Share / Meta Image"
                         value={form.metaImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, metaImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, metaImage: url }))
                         }
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                     <div className="space-y-1.5">
@@ -1887,32 +1882,28 @@ export function ServiceFormSheet({
 
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div className="space-y-1.5">
-                      <Label htmlFor="ogImage" className="text-xs font-semibold text-muted-foreground">
-                        OpenGraph Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="ogImage"
-                        placeholder="https://... (1200x630 recommended)"
+                        label="OpenGraph Image"
                         value={form.ogImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({ ...prev, ogImage: e.target.value }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, ogImage: url }))
                         }
+                        accept="image/*"
+                        kind="image"
+                        hint="1200×630 recommended for social sharing."
                       />
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="twitterImage" className="text-xs font-semibold text-muted-foreground">
-                        Twitter Card Image URL
-                      </Label>
-                      <Input
+                      <MediaUploadField
                         id="twitterImage"
-                        placeholder="https://..."
+                        label="Twitter Card Image"
                         value={form.twitterImage}
-                        onChange={(e) =>
-                          setForm((prev) => ({
-                            ...prev,
-                            twitterImage: e.target.value,
-                          }))
+                        onChange={(url) =>
+                          setForm((prev) => ({ ...prev, twitterImage: url }))
                         }
+                        accept="image/*"
+                        kind="image"
                       />
                     </div>
                   </div>
